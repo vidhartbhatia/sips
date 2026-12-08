@@ -35,8 +35,8 @@ Run `git pull` (and `npm install` if `package.json` changed) before anything els
    `modern-web-guidance` skill.
 4. Make small, reversible steps. Commit each version she likes on the branch, so "go back to
    the earlier one" is easy (`git log`, `git restore`). Never lose her work.
-5. Before calling it done: `npm run typecheck`, `npm run build`, and a quick contrast and
-   keyboard check on what changed.
+5. Before calling it done: `npm run verify` and a quick contrast and keyboard check on what
+   changed.
 
 ## New features
 
@@ -101,7 +101,7 @@ What to tell her along the way:
 
 When she's happy with a change:
 
-1. Run `npm run typecheck` and `npm run build`, then commit with a plain-English message.
+1. Run `npm run verify`, then commit with a plain-English message.
 2. Small, safe change: push to `main`. It's live in a couple of minutes. Open the live page
    and show her.
 3. Big or risky change, or a "Check with V." item: push a branch and run `gh pr create`. Say

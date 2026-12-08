@@ -11,7 +11,9 @@ changed=$( { git diff --name-only HEAD 2>/dev/null; git ls-files --others --excl
 [ -z "$changed" ] && exit 0
 [ -d node_modules ] || exit 0
 
-if ! out=$(npm run -s typecheck 2>&1); then
+# Regenerate Next's route types first: stale .next/types give phantom tsc errors after a
+# route rename (docs/gotchas.md, 2026-11).
+if ! out=$({ rm -rf .next/types .next/dev/types && npx --no-install next typegen >/dev/null && npm run -s typecheck; } 2>&1); then
   printf 'Typecheck failed on uncommitted changes. Fix these before finishing:\n%s\n' "$(printf '%s' "$out" | tail -30)" >&2
   exit 2
 fi

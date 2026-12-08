@@ -6,8 +6,8 @@ rules, whoever is driving.
 
 ## How changes go live
 
-- Small, safe changes: build and typecheck pass, then push to `main`. Vercel deploys
-  oursips.com in a couple of minutes.
+- Small, safe changes: `npm run verify` passes (the pre-push hook runs it), then push to
+  `main`. Vercel deploys oursips.com in a couple of minutes.
 - Big or risky changes: branch, then PR. Vercel adds a preview link and CI checks the build. The
   other person reviews it.
 - A failed build never takes the site down: Vercel keeps the last good version live.

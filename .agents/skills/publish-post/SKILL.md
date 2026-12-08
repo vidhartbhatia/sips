@@ -11,7 +11,7 @@ Keep her voice: fix typos and structure, but don't rewrite her tone or opinions.
 ## 1. Decide what it is
 
 - **Story** (a free-form post: a guide, a roundup, a longer piece about one place): an MDX file
-  in `content/blog/`, shown at `/stories/<slug>`. Follow the steps below and open a PR. The
+  in `content/blog/`, shown at `/stories/<slug>`. Follow the steps below. The
   folder, the `blog` storage bucket and the upload script keep the old "blog" name; only the
   site says "Stories".
 - **Cafe review** (one visit: photos, drinks, scores, verdict): the web admin is the source of
@@ -75,7 +75,7 @@ reviewed cafe.
 
 1. Run `npm run dev`, open `http://localhost:3000/stories/<slug>`, and show her a screenshot.
    Make any changes she asks for.
-2. When she's happy, run `npm run build`, then commit (`Post: <title>`) and push to `main`.
+2. When she's happy, run `npm run verify`, then commit (`Post: <title>`) and push to `main`.
 3. Tell her it'll be live at `https://oursips.com/stories/<slug>` in a couple of minutes, then
    open it and show her.
 4. If she wants V. to read it first, push to a `post/<slug>` branch and open a PR instead. It
