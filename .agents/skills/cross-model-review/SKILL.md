@@ -20,7 +20,7 @@ Requires Codex CLI ≥ 0.169. Older clients reject the 6.1 models with `model_no
 ## Review the branch diff
 
 `codex review --base` can't take custom instructions, so use `exec` and have it read the diff.
-Three things are mandatory, because each one bit us (see `docs/gotchas.md`):
+Two things are required, because each one bit us (see `docs/gotchas.md`):
 
 - **Run it through `scripts/with-timeout.sh`.** It closes stdin (otherwise `codex exec` can
   wait on input forever), sets a hard time limit that kills the whole process tree, and
@@ -41,7 +41,7 @@ Report the reviewed SHA in the PR. If HEAD moves, review again.
 | Change | Before merge |
 |---|---|
 | Copy, a colour, a spacing tweak | Desktop and 375px screenshots of the spot, shown to V. or L. |
-| A new or reworked page or component | Screenshots of every changed page at both widths, an impeccable `critique` against `.impeccable.md`, and one vision review from another model family (Codex: "the three most important problems a designer would fix", no compliments), then V. or L. sees the screenshots |
+| A new or reworked page or component | Screenshots of every changed page at both widths, one model review (an impeccable `critique` against `.impeccable.md`, or, when a second model family's eye matters, a Codex vision review: "the three most important problems a designer would fix", no compliments), then V. or L. sees the screenshots |
 | Launch gate (P1 PR L) | The full procedure across all public pages, with real reviews |
 
 - Take screenshots at the head SHA, with real or fixture content. Don't commit them: show them

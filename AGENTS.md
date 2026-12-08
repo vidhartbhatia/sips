@@ -17,7 +17,7 @@ Check `git config user.email` or ask. Behave differently depending on who's driv
   any code. She isn't expected to know git, Supabase or Next.js internals. When working with her:
   - Just do the work. She has full write access. Don't add process she didn't ask for.
   - Do the git work for her. For small, safe changes (copy, styles, posts, UI tweaks), run
-    `npm run typecheck` and `npm run build`, fix any failures, then commit and push to `main`.
+    `npm run verify`, fix any failures, then commit and push to `main`.
     It's live on oursips.com a couple of minutes later. For big or risky changes, or anything in
     "Check with V." below, use a branch and PR so V. can look first.
   - Show her the change before pushing: `npm run dev` plus a screenshot or the local URL.
@@ -84,20 +84,26 @@ Env vars: copy `.env.local.example` → `.env.local` and ask V. for values. Neve
 | Stories | `content/blog/*.mdx` | Rendered by `app/stories/` at `/stories` (`/blog` redirects). Photos go in Supabase Storage via `scripts/upload-blog-images.mjs` |
 | Admin UI | `app/admin/` | Capture, review edit and preview, cafes, import. Protected by `proxy.ts` |
 
-## Conventions (hard rules)
+## Conventions
 
 - Public reads use the **anon** client; RLS is the guardrail. Service-role client only in
   authenticated Server Actions, plus one exception: `lib/storage.ts` signs photo URLs with it,
   and public queries pass it only paths that an anon (RLS-filtered) read just returned.
 - Every Server Action calls `requireAuth()` before mutating. Never rely on `proxy.ts` alone.
+- When you change auth, RLS or a Server Action, also test the refused path (signed out, not on
+  the allowlist). CI's signed-in e2e covers only the golden path (`docs/gotchas.md`, "What the
+  test setup can't see").
 - Photos column is `photo_url` (renamed from `url`). It and `cafes.cover_photo_url` hold the
   object **path** in the private `photos` bucket, not a URL. Queries hand out signed URLs
   (`lib/storage.ts`); never build a public URL for a review photo.
-- Geocoding goes through `lib/google/geocode.ts` only.
+- Google Maps calls (geocoding, place search) go through `lib/google/` (`geocode.ts`,
+  `places.ts`) and run only server-side, because they use `GOOGLE_GEOCODING_API_KEY`, which
+  must not reach the browser.
 - Rating recalculation lives in `recalculateCafeRating()` (`lib/ratings.ts`), shared by every
-  review mutation; zero reviews → `null`, never `0`. Keep it out of `"use server"` files.
+  review mutation; zero reviews → `null`, never `0` (a second copy once returned `0`). Keep it
+  out of `"use server"` files: an export there becomes a public Server Action endpoint.
 - Resize images client-side before upload with `lib/image-utils.ts` (max 2000px, JPEG 0.85),
-  one photo per request.
+  one photo per request, to stay under Vercel's request-body limit.
 - Framer Motion: always use `useMotionSafe()` from `lib/motion.ts` (reduced-motion).
 - Code style: ES2022+, `const`, no `any`, props interfaces, early returns.
 
@@ -116,8 +122,8 @@ Full context: `.impeccable.md` and `docs/design-system.md`. Use the impeccable s
   Never hardcode hex.
 - Fonts: `font-heading` (Caveat), `font-display` (Instrument Serif), `font-body`
   (Plus Jakarta Sans), `font-mono` (IBM Plex Mono).
-- **Deprecated — do not use:** `text-brown`, `text-brown-muted`, `font-hand`,
-  `hand-drawn-border`.
+- **Deprecated (pre-"Ink & Paper", migrated out in the UX audit), don't use:** `text-brown`,
+  `text-brown-muted`, `font-hand`, `hand-drawn-border`.
 - Principle: hand-drawn soul, editorial structure. Restraint over decoration. Warm, not cute.
 
 ## Web platform target
@@ -144,7 +150,7 @@ Full context: `.impeccable.md` and `docs/design-system.md`. Use the impeccable s
   devices and signed-in flows need one real try too (see `docs/gotchas.md`).
 - For non-trivial changes, get a cross-model review at the head SHA (`cross-model-review`).
   Visible changes get its design review, scaled to the change: always screenshots that V. or L.
-  sees, plus an impeccable critique and a vision review for new or reworked pages.
+  sees, plus one model review for new or reworked pages.
 - When something goes wrong, add it to `docs/gotchas.md` with the rule that prevents it, and
   prefer a check (test, script, hook) over a sentence. Remove rules that no longer earn their
   place.
