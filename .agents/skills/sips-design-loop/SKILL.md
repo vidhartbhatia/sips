@@ -81,6 +81,12 @@ The flow is **capture → edit → Preview → Publish**:
 
 What to tell her along the way:
 
+- **New cafes come from Google.** In capture, "New cafe" is a Google Maps search: she types the
+  name, picks the right result, and the address, map location and neighbourhood fill in (she
+  can change the neighbourhood). If Google fails she can add it by name only.
+- **"Add the cafe's address before publishing"** means the cafe was added by name only. She
+  fixes it on the cafe's admin page (`/admin/cafes`, edit the cafe, add the address), then
+  publishes.
 - **"Score every drink before publishing: Cortado"** means that drink has no score yet.
   Drafts can leave scores empty; publishing needs an overall score and a 1–5 score on every
   drink. The preview banner names the drinks that still need one.
