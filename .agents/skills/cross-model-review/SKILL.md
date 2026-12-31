@@ -1,21 +1,16 @@
 ---
 name: cross-model-review
-description: Get a second-opinion code review or design consult from OpenAI Codex (GPT-6.x) on the current branch or a question. Use before merging non-trivial changes, when stuck, or when a decision would benefit from a different model's view. Not for trivial edits.
+description: Get a second-opinion code review or design consult from OpenAI Codex on the current branch or a question. Use before merging non-trivial changes, when stuck, or when a decision would benefit from a different model's view. Not for trivial edits.
 ---
 
 # Cross-model review via Codex
 
 Shell out to the Codex CLI, read-only. Requires `codex` logged in with a ChatGPT plan.
 
-## Models
+## Model
 
-| Model | Use for |
-|---|---|
-| `gpt-6-astra` | Deep review, architecture or security questions (slower, costlier) |
-| `gpt-6.1-sol` | Quick checks, small diffs, consults (current workhorse; the Codex default) |
-
-Requires Codex CLI ≥ 0.169. Older clients reject the 6.1 models with `model_not_found`, so run
-`codex update`.
+Use the model set in `~/.codex/config.toml`; don't pass `-m`. If Codex fails with
+`model_not_found`, run `codex update`.
 
 ## Review the branch diff
 
@@ -30,7 +25,7 @@ Two things are required, because each one bit us (see `docs/gotchas.md`):
 
 ```bash
 SHA=$(git rev-parse HEAD)
-scripts/with-timeout.sh 900 codex exec -m gpt-6-astra -s read-only \
+scripts/with-timeout.sh 900 codex exec -s read-only \
   "Review commit range main...$SHA: run git diff main...$SHA. Check correctness, security (auth/RLS/service-role misuse) and the rules in AGENTS.md. List findings by severity with file:line. No style nits. Under 500 words."
 ```
 
@@ -54,7 +49,7 @@ For a quick default review with no custom focus, use `codex review --base main` 
 ## Consult on a question
 
 ```bash
-codex exec -m gpt-6-astra -s read-only \
+scripts/with-timeout.sh 900 codex exec -s read-only \
   "Context: <2-3 lines>. Question: <decision>. Options: A) ... B) ... Recommend one, with the main risk."
 ```
 
